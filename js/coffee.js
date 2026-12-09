@@ -79,7 +79,8 @@
            $autocomplete.data(autocomplete_data_element)._renderItem = function(ul, item) {
               return  $('<li></li>')
                       .data('item.autocomplete', item)
-                      .append('<a>' + item.label + '<small class="description">' + item.value + '</small></a>')
+                      .append($('<a>').html(item.label)
+                      .append($('<small class="description">').text(description)))
                       .appendTo(ul);
             };
 
