@@ -15,7 +15,7 @@ function coffee_admin_settings() {
   $form = array();
 
   $form['help'] = array(
-    '#markup' => '<label>Toggle Coffee</label><p>Toggle Coffee using the keyboard shortcut alt + D (alt + shift + D in Opera, alt + ctrl + D in Windows Internet Explorer). You can also use use the alternative alt + k.</p>',
+    '#markup' => '<label>Toggle Coffee</label><p class="description">Toggle Coffee using the keyboard shortcut alt + D (alt + shift + D in Opera, alt + ctrl + D in Windows Internet Explorer). You can also use use the alternative alt + k.</p>',
   );
 
   // Output the checkboxes to let admins select which menus are featured.
@@ -60,5 +60,5 @@ function coffee_admin_settings_submit($form, &$form_state) {
 
   // As we're altering which menus are being included in Coffee, rebuild the
   // cached commands for users so they get these changes.
-  cache_clear_all(NULL, 'cache_coffee');
+  coffee_flush_caches($GLOBALS['user']->uid);
 }
