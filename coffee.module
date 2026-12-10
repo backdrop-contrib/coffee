@@ -167,6 +167,12 @@ function coffee_get_menu_response() {
     }
 
     if (!empty($commands)) {
+      foreach ($commands as $key => $command) {
+        $commands[$key]['label'] = check_plain($command['label']);
+        $commands[$key]['value'] = backdrop_strip_dangerous_protocols($command['value']);
+      }
+      unset($command);
+
       $output = array_merge($output, $commands);
     }
 
