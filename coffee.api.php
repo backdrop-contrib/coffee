@@ -21,9 +21,9 @@
  * @return array
  *   A list of command items. Each item is an associative array with these keys:
  *   - value: The destination URL string, preferably generated from a known
- *     Drupal route or entity. Selecting a result navigates to this URL. Coffee
- *     uses \Drupal\Component\Utility\UrlHelper::stripDangerousProtocols() to
- *     remove dangerous schemes such as 'javascript:'. Do not HTML-escape it.
+ *     Backdrop route or entity. Selecting a result navigates to this URL. Coffee
+ *     uses backdrop_strip_dangerous_protocols() to remove dangerous schemes 
+ *     such as 'javascript:'. Do not HTML-escape it.
  *   - label: The display label as plain text. Coffee HTML-escapes this value
  *     before rendering, so do not pre-escape it or include HTML markup.
  *   - command: A plain-text search string, such as ':simple' or ':x Article'.
@@ -53,6 +53,7 @@ function hook_coffee_commands($op) {
 
     if (count($view->result) > 0) {
       foreach ($view->result as $row) {
+        $entity = entity_load('node', $row->nid);
         if (!$entity->access('view')) {
           continue;
         }
