@@ -32,7 +32,7 @@
   Backdrop.coffee = Backdrop.coffee || {};
 
   Backdrop.behaviors.coffee = {
-    attach: function() {
+    attach: function(context, settings) {
       $('body').once('coffee', function() {
         var body = $(this);
 
@@ -77,9 +77,12 @@
            });
 
            $autocomplete.data(autocomplete_data_element)._renderItem = function(ul, item) {
+              // Strip the basePath when displaying the link description.
+              let description = item.value;
               return  $('<li></li>')
                       .data('item.autocomplete', item)
-                      .append('<a>' + item.label + '<small class="description">' + item.value + '</small></a>')
+                      .append($('<a>').html(item.label)
+                      .append($('<small class="description">').text(description)))
                       .appendTo(ul);
             };
 
