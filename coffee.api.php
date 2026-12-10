@@ -11,7 +11,7 @@
  */
 
 /**
- * Extend the Coffee functionallity with your own commands and items.
+ * Extend the Coffee functionality with your own commands and items.
  *
  * Only return items the current user is allowed to access. Hook implementations
  * are responsible for checking access and validating allowed destinations,
@@ -50,7 +50,7 @@ function hook_coffee_commands($op) {
     $view->set_display('default');
     $view->pre_execute();
     $view->execute();
-  
+
     if (count($view->result) > 0) {
       foreach ($view->result as $row) {
         $entity = entity_load('node', $row->nid);
