@@ -28,18 +28,6 @@ KNOWN ISSUES
 
 Custom coffee hooks have not yet been tested yet.
 
-SPECIAL THANKS
---------------
-
-Maintainer
-- Michael Mol 'michaelmol' <http://drupal.org/user/919186>
-
-Co-maintainer
-- Alli Price 'heylookalive' <http://drupal.org/user/431193>
-
-JavaScript/CSS/Less
-- Maarten Verbaarschot 'maartenverbaarschot' <http://drupal.org/user/1305466>
-
 REQUIREMENTS
 ------------
 
@@ -103,27 +91,25 @@ You can define your own commands in your module with hook_coffee_commands(),
 see coffee.api.php for further documentation.
 
 
-LICENSE
--------
-
-This project is GPL v2 software. See the LICENSE.txt file in this directory for complete text.
-
 CREDITS
 -----------
 
 This module is based on the Coffee module for Drupal, originally written and maintained by a large number of contributors, including:
 
-Michael Mol 'michaelmol' <http://drupal.org/user/919186>
+- Michael Mol 'michaelmol' <http://drupal.org/user/919186>
+- Alli Price 'heylookalive' <http://drupal.org/user/431193>
+- Maarten Verbaarschot 'maartenverbaarschot' <http://drupal.org/user/1305466>
 
-Alli Price 'heylookalive' <http://drupal.org/user/431193>
+Ported to Backdrop by:
 
-Maarten Verbaarschot 'maartenverbaarschot' <http://drupal.org/user/1305466>
+- [biolithic](https://github.com/biolithic)
 
 MAINTAINERS
 -----------
 
-- seeking
+- [Laryn Kragt Bakker](https://github.com/laryn)
 
-Ported to Backdrop by:
+LICENSE
+-------
 
-- biolithic <https://github.com/biolithic>
+This project is GPL v2 software. See the LICENSE.txt file in this directory for complete text.
