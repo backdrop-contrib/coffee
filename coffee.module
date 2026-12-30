@@ -226,12 +226,12 @@ function coffee_flush_caches($uid = NULL) {
   // subsequent calls with this static.
   // @see http://drupal.org/node/918538
   $was_flushed = &backdrop_static(__FUNCTION__, array());
-  // $uid can be NULL. PHP automatically converts that into '' (empty string),
-  // which is different to uid 0 (zero).
-  if (isset($was_flushed[$uid])) {
+  // Keep site-wide flushes separate from flushes for UID 0.
+  $key = isset($uid) ? $uid : '';
+  if (isset($was_flushed[$key])) {
     return;
   }
-  $was_flushed[$uid] = TRUE;
+  $was_flushed[$key] = TRUE;
 
   $cid = 'coffee_commands:';
   if (isset($uid)) {
